@@ -109,6 +109,7 @@ public final class StringProcessor {
                     //return the reason
                     return String.valueOf(ch).repeat(count) + " is replaced by " + replacement;
                 }
+                //TODO： what if we meet aaa, what should be the replacement???
                 return StringUtils.EMPTY;
             });
         }
