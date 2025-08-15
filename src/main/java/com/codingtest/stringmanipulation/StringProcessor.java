@@ -34,7 +34,7 @@ public final class StringProcessor {
         int charProcessingStartPosition = 0;
         int totalLength = input.length();
         boolean isStrBlockChanged = false;
-        String reason = null;
+        String reason = StringUtils.EMPTY;
 
         while (charProcessingStartPosition < totalLength) {
             char currentChar = input.charAt(charProcessingStartPosition);
@@ -67,7 +67,7 @@ public final class StringProcessor {
             //each time we changed the string, then we need to do the removal stage again, in case there has appeared new string with 3 chars appeared consecutively
             do {
                 StageResult result = removalPerStage(current);
-                changed = result.changed;
+                changed = result.isChanged;
                 if (changed) {
                     current = result.result;
                     steps.add(current);
@@ -77,7 +77,7 @@ public final class StringProcessor {
         }
 
         private StageResult removalPerStage(String input) {
-            return processOneStep(input, (c, count, sb) -> StringUtils.EMPTY);
+            return processOneStep(input, (ch, count, sb) -> StringUtils.EMPTY);
         }
     }
 
@@ -88,7 +88,7 @@ public final class StringProcessor {
             boolean changed;
             do {
                 StageResult result = replacementPerStage(current);
-                changed = result.changed;
+                changed = result.isChanged;
                 if (changed) {
                     current = result.result;
                     if (StringUtils.isNotEmpty(result.reason)) {
@@ -102,12 +102,12 @@ public final class StringProcessor {
         }
 
         private StageResult replacementPerStage(String input) {
-            return processOneStep(input, (c, count, sb) -> {
-                if (c != 'a') {
-                    char replacement = (char) (c - 1);
+            return processOneStep(input, (ch, count, sb) -> {
+                if (ch != 'a') {
+                    char replacement = (char) (ch - 1);
                     sb.append(replacement);
                     //return the reason
-                    return String.valueOf(c).repeat(count) + " is replaced by " + replacement;
+                    return String.valueOf(ch).repeat(count) + " is replaced by " + replacement;
                 }
                 return StringUtils.EMPTY;
             });

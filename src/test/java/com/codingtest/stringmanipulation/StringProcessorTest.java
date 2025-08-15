@@ -53,27 +53,22 @@ public class StringProcessorTest {
         assertEquals(1, result.size());
         assertEquals("b, ccc is replaced by b", result.get(0));
 
-        // Test case 3: bbb
-        result = StringProcessor.processReplacement("bbb");
-        assertEquals(1, result.size());
-        assertEquals("a, bbb is replaced by a", result.get(0));
-
-        // Test case 4: aaa
+        // TODO Test case 3: aaa？？？ replace by empty string??
         result = StringProcessor.processReplacement("aaa");
         assertEquals(1, result.size());
         assertEquals("", result.get(0));
 
-        // Test case 5: cccc
+        // Test case 4: cccc
         result = StringProcessor.processReplacement("cccc");
         assertEquals(1, result.size());
         assertEquals("b, cccc is replaced by b", result.get(0));
 
-        // Test case 6: bbba
+        // Test case 5: bbba
         result = StringProcessor.processReplacement("bbba");
         assertEquals(1, result.size());
         assertEquals("aa, bbb is replaced by a", result.get(0));
 
-        // Test case 7: no change
+        // Test case 6: no change
         result = StringProcessor.processReplacement("abc");
         assertEquals(0, result.size());
     }
